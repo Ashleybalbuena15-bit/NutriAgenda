@@ -1,0 +1,47 @@
+# .NET
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.cache
+appsettings.*.local.json
+
+# Node
+node_modules/
+dist/
+.vite/
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Archivos locales y compilaciones
+*.tsbuildinfo
+*.mdf
+*.ldf
+*.bak
+*.sqlite
+*.db
+
+# Certificados y claves privadas
+*.pfx
+*.key
+*.pem
+
+# Configuraciones locales
+appsettings.*.local.json
+
+# Archivos de respaldo
+*.backup
