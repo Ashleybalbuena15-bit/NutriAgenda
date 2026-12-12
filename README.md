@@ -1,8 +1,8 @@
-# NutriAgenda
+﻿# NutriAgenda
 
 Sistema web distribuido para la gestión de un consultorio nutricional.
 
-**Creadora: Aslhey Balbuena4**
+**Creadora: Ashley Balbuena**
 
 ## Tecnologías
 - Frontend: React, TypeScript y Vite.
@@ -41,3 +41,4 @@ Esta versión es un MVP académico. No utilizar con información real de pacient
 
 ## Repositorio
 https://github.com/Ashleybalbuena15-bit/NutriAgenda
+
