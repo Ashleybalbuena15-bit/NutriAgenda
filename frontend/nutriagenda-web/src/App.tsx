@@ -1,3 +1,4 @@
+import ProfileModal from './ProfileModal'
 import { useEffect, useMemo, useState } from 'react'
 import {
   Activity, Apple, ArrowDownRight, ArrowUpRight, Bell, CalendarDays, Check,
@@ -29,6 +30,7 @@ function App() {
   const [search, setSearch] = useState('')
   const [showPatientModal, setShowPatientModal] = useState(false)
   const [showAppointmentModal, setShowAppointmentModal] = useState(false)
+  const [showProfileModal, setShowProfileModal] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -68,14 +70,14 @@ function App() {
       <div className="sidebar-bottom">
         <button className={`nav-item ${page === 'Configuración' ? 'active' : ''}`} onClick={() => setPage('Configuración')}><Settings size={18}/>Configuración</button>
         <div className="help-card"><div className="help-icon"><ShieldCheck size={18}/></div><b>Tu consultorio, organizado</b><p>Administra tus pacientes y citas desde un solo lugar.</p><span>NutriAgenda · v1.0</span></div>
-        <div className="profile"><div className="profile-avatar">AB</div><div><b>Aslhey Balbuena4</b><small>Nutricionista</small></div><MoreHorizontal size={18}/></div>
+        <div className="profile" role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => setShowProfileModal(true)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") setShowProfileModal(true) }}><img className="profile-avatar profile-photo" src="/Frontal.jpeg" alt="Ashley Balbuena" style={{ width: 38, height: 38, flexShrink: 0 }} /><div><b>Ashley Balbuena</b><small>Nutricionista</small></div><MoreHorizontal size={18}/></div>
       </div>
     </aside>
 
     <main className="main">
       <header className="topbar">
         <div className="breadcrumb"><span>NutriAgenda</span><b>/</b><strong>{page}</strong></div>
-        <div className="top-actions"><span className="today-label">{new Date().toLocaleDateString('es-DO', { weekday: 'long', day: 'numeric', month: 'long' })}</span><button className="icon-button" aria-label="Notificaciones"><Bell size={18}/><i/></button><div className="top-avatar">AB</div></div>
+        <div className="top-actions"><span className="today-label">{new Date().toLocaleDateString('es-DO', { weekday: 'long', day: 'numeric', month: 'long' })}</span><button className="icon-button" aria-label="Notificaciones"><Bell size={18}/><i/></button><img className="top-avatar profile-photo" src="/Perfil.jpeg" alt="Ashley Balbuena" role="button" tabIndex={0} style={{ width: 38, height: 38, flexShrink: 0, cursor: "pointer" }} onClick={() => setShowProfileModal(true)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") setShowProfileModal(true) }} /></div>
       </header>
       <div className="content">
         {error && <div className="alert error"><span>{error}</span><button onClick={() => setError('')}><X size={16}/></button></div>}
@@ -90,13 +92,14 @@ function App() {
     </main>
     {showPatientModal && <PatientModal onClose={() => setShowPatientModal(false)} onSave={addPatient}/>}
     {showAppointmentModal && <AppointmentModal patients={patients} onClose={() => setShowAppointmentModal(false)} onSave={addAppointment}/>}
+    {showProfileModal && <ProfileModal onClose={() => setShowProfileModal(false)} />}
   </div>
 }
 
 function DashboardPage({ dashboard, upcoming, onNewAppointment, onNewPatient, onViewAppointments }: { dashboard: Dashboard; upcoming: Appointment[]; onNewAppointment: () => void; onNewPatient: () => void; onViewAppointments: () => void }) {
   return <>
     <div className="welcome-row"><div><div className="eyebrow">RESUMEN GENERAL</div><h1>¡Buenos días, Ashley! <span>✦</span></h1><p>Este es el resumen de tu consultorio para hoy.</p></div><button className="primary-button" onClick={onNewAppointment}><Plus size={17}/> Nueva cita</button></div>
-    <div className="hero-banner"><div className="hero-copy"><span className="hero-kicker"><Leaf size={14}/> BIENESTAR EN CADA CONSULTA</span><h2>Pequeños hábitos,<br/>grandes cambios.</h2><p>Organiza tu agenda y acompaña cada paso del progreso de tus pacientes.</p><button onClick={onViewAppointments}>Ver agenda <ArrowUpRight size={15}/></button></div><div className="hero-art"><div className="sun-shape"/><div className="leaf-shape leaf-one"/><div className="leaf-shape leaf-two"/><div className="fruit fruit-one">●</div><div className="fruit fruit-two">●</div><div className="hero-plate"><Apple size={72}/></div></div></div>
+    <div className="hero-banner"><div className="hero-copy"><span className="hero-kicker"><Leaf size={14}/> BIENESTAR EN CADA CONSULTA</span><h2>Pequeños hábitos,<br/>grandes cambios.</h2><p>Organiza tu agenda y acompaña cada paso del progreso de tus pacientes.</p><button onClick={onViewAppointments}>Ver agenda <ArrowUpRight size={15}/></button></div><div className="hero-art"><div className="sun-shape"/><div className="leaf-shape leaf-one"/><div className="leaf-shape leaf-two"/><div className="fruit fruit-one">●</div><div className="fruit fruit-two">●</div><div className="hero-plate"><Apple size={72}/></div></div></div>
     <div className="section-heading"><div><h2>Resumen de actividad</h2><p>Indicadores principales de tu consultorio</p></div><span className="period-pill"><CalendarDays size={14}/> Este mes</span></div>
     <div className="stats-grid">
       <StatCard icon={<Users/>} label="Total de pacientes" value={dashboard.totalPacientes.toString()} detail="Pacientes activos" trend="Base registrada" tone="green"/>
@@ -167,3 +170,6 @@ function Modal({ title, subtitle, onClose, children }: { title: string; subtitle
 }
 
 export default App
+
+
+
